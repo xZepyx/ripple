@@ -6,7 +6,7 @@ android {
 
     defaultConfig {
         applicationId 'io.github.zepyxunderscore.ripple'
-        minSdk 24
+        minSdk 26
         targetSdk 34
         versionCode 1
         versionName '1.0.0'
@@ -26,6 +26,10 @@ android {
 }
 
 dependencies {
+    // Pins every Kotlin artifact to one version so the old jdk7/jdk8 stubs
+    // pulled in transitively stop clashing with kotlin-stdlib.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.webkit:webkit:1.12.1'
 }
